@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h1>📘 {{ subject_name }}</h1>
+    <p>Visi darbi šajā priekšmetā</p>
+</div>
+
+{% if is_host %}
+<div class="actions">
+    <a href="/add" class="btn btn-success">➕ Pievienot darbu šajā priekšmetā</a>
+</div>
+{% endif %}
+
+{% if tests %}
+    {% for test in tests %}
+    <div class="test-card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+            <div style="flex: 1;">
+                <h3 style="color: #2c3e50; margin-bottom: 0.5rem;">{{ test.type }}</h3>
+                <p style="color: #7f8c8d; margin-bottom: 0.5rem;">
+                    <strong>Datums:</strong> {{ test.date }}
+                </p>
+            </div>
+        </div>
+        
+        <div class="timer" style="background: 
+            {% if test.days_left == 0 %}#e74c3c
+            {% elif test.days_left == 1 %}#e67e22
+            {% elif test.days_left > 1 and test.days_left <= 7 %}#3498db
+            {% elif test.days_left > 7 %}#2ecc71
+            {% else %}#95a5a6{% endif %};">
+            {% if test.days_left == 0 %}
+                🚨 ŠODIEN!
+            {% elif test.days_left == 1 %}
+                ⚠️ RĪT!
+            {% elif test.days_left > 1 and test.days_left <= 7 %}
+                ⏰ Pēc {{ test.days_left }} dienām
+            {% elif test.days_left > 7 %}
+                📅 Pēc {{ test.days_left }} dienām
+            {% else %}
+                ✅ Pabeigts
+            {% endif %}
+        </div>
+        
+        {% if test.description %}
+        <div style="margin-top: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+            <strong>📝 Apraksts:</strong> {{ test.description }}
+        </div>
+        {% endif %}
+        
+        {% if is_host %}
+        <div style="margin-top: 1rem; text-align: right;">
+            <a href="/delete/{{ test.id }}" class="btn btn-danger" 
+               onclick="return confirm('Vai tiešām dzēst šo darbu?')">
+               🗑️ Dzēst
+            </a>
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="test-card" style="text-align: center;">
+        <h3 style="color: #7f8c8d;">📝 Vēl nav pievienotu darbu</h3>
+        <p style="color: #95a5a6; margin-top: 0.5rem;">
+            {% if is_host %}
+                Pievieno pirmo darbu šajā priekšmetā!
+            {% else %}
+                Gaidām, kad organizators pievienos darbus!
+            {% endif %}
+        </p>
+    </div>
+{% endif %}
+
+<div class="actions">
+    <a href="/" class="btn">🏠 Atpakaļ uz galveno lapu</a>
+</div>
+{% endblock %}

@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h1>📚 Kontroldarbu Grafiks</h1>
+    <p>Organizēti pēc priekšmetiem - vienkāršāk sekot līdzi!</p>
+</div>
+
+{% if is_host %}
+<div class="actions">
+    <a href="/add_subject" class="btn btn-success">📝 Pievienot priekšmetu</a>
+    <a href="/add" class="btn">➕ Pievienot darbu</a>
+</div>
+{% endif %}
+
+<!-- Priekšmetu saraksts -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+    {% for subject in subjects %}
+    <div class="test-card" style="border-left: 5px solid {{ subject.color }}; cursor: pointer;" 
+         onclick="window.location.href='/subject/{{ subject.name }}'">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h3 style="color: #2c3e50; margin: 0;">{{ subject.name }}</h3>
+            <span style="background: {{ subject.color }}; color: white; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">
+                {{ tests_by_subject[subject.name]|length if subject.name in tests_by_subject else 0 }} darbs
+            </span>
+        </div>
+        
+        {% if subject.name in tests_by_subject and tests_by_subject[subject.name] %}
+            {% set subject_tests = tests_by_subject[subject.name] %}
+            {% set upcoming_tests = subject_tests|selectattr('days_left', '>=', 0)|list %}
+            {% set next_test = upcoming_tests|sort(attribute='days_left')|first if upcoming_tests else None %}
+            
+            {% if next_test %}
+            <div style="background: #f8f9fa; padding: 0.8rem; border-radius: 8px;">
+                <strong>⏰ Nākamais darbs:</strong><br>
+                {{ next_test.type }} - {{ next_test.date }}
+                <div class="timer" style="background: 
+                    {% if next_test.days_left == 0 %}#e74c3c
+                    {% elif next_test.days_left == 1 %}#e67e22
+                    {% elif next_test.days_left > 1 and next_test.days_left <= 7 %}#3498db
+                    {% else %}#2ecc71{% endif %}; 
+                    margin-top: 0.5rem;">
+                    {% if next_test.days_left == 0 %}
+                        🚨 ŠODIEN!
+                    {% elif next_test.days_left == 1 %}
+                        ⚠️ RĪT!
+                    {% else %}
+                        ⏰ Pēc {{ next_test.days_left }} dienām
+                    {% endif %}
+                </div>
+            </div>
+            {% else %}
+            <p style="color: #95a5a6; text-align: center;">🎉 Nav tuvojošos darbu</p>
+            {% endif %}
+        {% else %}
+            <p style="color: #95a5a6; text-align: center;">📝 Vēl nav pievienotu darbu</p>
+        {% endif %}
+        
+        {% if is_host %}
+        <div style="margin-top: 1rem; text-align: center;">
+            <a href="/delete_subject/{{ subject.id }}" class="btn btn-danger" 
+               onclick="return confirm('Vai tiešām dzēst priekšmetu un visus tā darbus?')" 
+               style="padding: 5px 10px; font-size: 0.8rem;">
+               🗑️ Dzēst
+            </a>
+        </div>
+        {% endif %}
+    </div>
+    {% else %}
+    <div class="test-card" style="text-align: center; grid-column: 1 / -1;">
+        <h3 style="color: #7f8c8d;">📚 Vēl nav pievienotu priekšmetu</h3>
+        <p style="color: #95a5a6; margin-top: 0.5rem;">
+            {% if is_host %}
+                Sāc ar priekšmetu pievienošanu!
+            {% else %}
+                Gaidām, kad organizators pievienos priekšmetus!
+            {% endif %}
+        </p>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Visi tuvojošies darbi -->
+<h2 style="color: white; margin: 2rem 0 1rem 0;">⏰ Visi tuvojošies darbi</h2>
+
+{% if tests_by_subject %}
+    {% set all_tests = [] %}
+    {% for subject_name, subject_tests in tests_by_subject.items() %}
+        {% for test in subject_tests %}
+            {% if all_tests.append(test) %}{% endif %}
+        {% endfor %}
+    {% endfor %}
+    
+    {% set upcoming_tests = all_tests|selectattr('days_left', '>=', 0)|list|sort(attribute='days_left') %}
+    
+    {% if upcoming_tests %}
+        {% for test in upcoming_tests %}
+        <div class="test-card">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                <div style="flex: 1;">
+                    <h3 style="color: #2c3e50; margin-bottom: 0.5rem;">{{ test.subject }} - {{ test.type }}</h3>
+                    <p style="color: #7f8c8d; margin-bottom: 0.5rem;">
+                        <strong>Datums:</strong> {{ test.date }}
+                    </p>
+                </div>
+            </div>
+            
+            <div class="timer" style="background: 
+                {% if test.days_left == 0 %}#e74c3c
+                {% elif test.days_left == 1 %}#e67e22
+                {% elif test.days_left > 1 and test.days_left <= 7 %}#3498db
+                {% elif test.days_left > 7 %}#2ecc71
+                {% else %}#95a5a6{% endif %};">
+                {% if test.days_left == 0 %}
+                    🚨 ŠODIEN!
+                {% elif test.days_left == 1 %}
+                    ⚠️ RĪT!
+                {% elif test.days_left > 1 and test.days_left <= 7 %}
+                    ⏰ Pēc {{ test.days_left }} dienām
+                {% elif test.days_left > 7 %}
+                    📅 Pēc {{ test.days_left }} dienām
+                {% else %}
+                    ✅ Pabeigts
+                {% endif %}
+            </div>
+            
+            {% if test.description %}
+            <div style="margin-top: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+                <strong>📝 Papildus informācija:</strong> {{ test.description }}
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="test-card" style="text-align: center;">
+            <h3 style="color: #7f8c8d;">🎉 Nav tuvojošos darbu!</h3>
+            <p style="color: #95a5a6; margin-top: 0.5rem;">Labs darbs! Visi darbi ir pabeigti vai plānoti tālākā nākotnē.</p>
+        </div>
+    {% endif %}
+{% endif %}
+
+<div class="actions">
+    <a href="/all" class="btn">📋 Apskatīt visus darbus</a>
+</div>
+{% endblock %}

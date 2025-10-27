@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <div class="hero">
+        <h1>➕ Pievienot darbu</h1>
+        <p>Izvēlies priekšmetu un aizpildi informāciju</p>
+    </div>
+
+    <form method="POST">
+        <div class="form-group">
+            <label for="subject">Priekšmets:</label>
+            <select id="subject" name="subject" required>
+                <option value="">Izvēlies priekšmetu...</option>
+                {% for subject in subjects %}
+                <option value="{{ subject.name }}">{{ subject.name }}</option>
+                {% else %}
+                <option value="" disabled>Vispirms pievieno priekšmetus!</option>
+                {% endfor %}
+            </select>
+            {% if not subjects and is_host %}
+            <p style="color: #e74c3c; margin-top: 0.5rem;">
+                ❌ Vispirms pievieno priekšmetus! 
+                <a href="/add_subject" style="color: #3498db;">Pievienot priekšmetu</a>
+            </p>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="type">Darba veids:</label>
+            <select id="type" name="type" required>
+                <option value="">Izvēlies darba veidu...</option>
+                <option value="Kontroldarbs">Kontroldarbs</option>
+                <option value="Tests">Tests</option>
+                <option value="Eksāmens">Eksāmens</option>
+                <option value="Ieskaite">Ieskaite</option>
+                <option value="Projekts">Projekts</option>
+                <option value="Laboratorijas darbs">Laboratorijas darbs</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="date">Datums:</label>
+            <input type="date" id="date" name="date" required 
+                   min="{{ min_date }}">
+        </div>
+        
+        <div class="form-group">
+            <label for="description">Papildus informācija (neobligāti):</label>
+            <textarea id="description" name="description" rows="4" 
+                     placeholder="Tēmas, norādījumi, īpašas prasības..."></textarea>
+        </div>
+        
+        <div style="display: flex; gap: 1rem; justify-content: center;">
+            <button type="submit" class="btn btn-success">💾 Saglabāt darbu</button>
+            <a href="/" class="btn btn-danger">❌ Atcelt</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

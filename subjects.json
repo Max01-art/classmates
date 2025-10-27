@@ -2,7 +2,19 @@
   {
     "id": 1,
     "name": "BDAA",
-    "color": "#f39c12",
-    "created_date": "2025-10-27 11:37"
+    "color": "#e67e22",
+    "created_date": "2025-10-27 13:37"
+  },
+  {
+    "id": 2,
+    "name": "Matematika",
+    "color": "#3498db",
+    "created_date": "2025-10-27 13:38"
+  },
+  {
+    "id": 4,
+    "name": "Kimija",
+    "color": "#3498db",
+    "created_date": "2025-10-27 13:38"
   }
 ]

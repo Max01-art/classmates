@@ -1,15 +1,29 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1>Вход для организатора</h1>
-
-<form method="POST">
-    <div class="form-group">
-        <label>Пароль:</label>
-        <input type="password" name="password" required>
+<div style="max-width: 400px; margin: 0 auto;">
+    <div class="hero">
+        <h1>🔐 Pienākums</h1>
+        <p>Ieeja organizatora režīmā</p>
     </div>
-    
-    <button type="submit" class="btn">Войти</button>
-    <a href="/" class="btn btn-danger">Назад</a>
-</form>
+
+    <form method="POST">
+        {% if error %}
+        <div class="error-message">
+            {{ error }}
+        </div>
+        {% endif %}
+        
+        <div class="form-group">
+            <label for="password">Parole:</label>
+            <input type="password" id="password" name="password" required 
+                   placeholder="Ievadi organizatora paroli">
+        </div>
+        
+        <div style="display: flex; gap: 1rem; justify-content: center;">
+            <button type="submit" class="btn">🔑 Pieteikties</button>
+            <a href="/" class="btn btn-danger">🏠 Atpakaļ</a>
+        </div>
+    </form>
+</div>
 {% endblock %}

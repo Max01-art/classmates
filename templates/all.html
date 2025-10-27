@@ -1,25 +1,34 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1>📋 Visi kontroldarbi</h1>
+<div class="hero">
+    <h1>📋 Visi kontroldarbi</h1>
+    <p>Pilns saraksts ar visiem plānotajiem darbiem</p>
+</div>
+
+<!-- KALENDĀRA LEJUPLĀDES POGAS -->
+<div class="calendar-actions">
+    <a href="/calendar/all" class="btn btn-calendar">
+        📅 Lejupielādēt VISU kalendāru
+    </a>
+</div>
 
 {% if tests %}
     {% for test in tests %}
     <div class="test-card">
-        <div style="display: flex; justify-content: space-between; align-items: start;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
             <div style="flex: 1;">
-                <h3>{{ test.subject }} - {{ test.type }}</h3>
-                <p><strong>📅 Datums:</strong> {{ test.date }}</p>
+                <h3 style="color: #2c3e50; margin-bottom: 0.5rem;">{{ test.subject }} - {{ test.type }}</h3>
+                <p style="color: #7f8c8d; margin-bottom: 0.5rem;">
+                    <strong>Datums:</strong> {{ test.date }}
+                </p>
                 
-                <!-- PAREIZS TAIMERS -->
-                <div style="background: 
+                <div class="timer" style="background: 
                     {% if test.days_left == 0 %}#e74c3c
                     {% elif test.days_left == 1 %}#e67e22
                     {% elif test.days_left > 1 and test.days_left <= 7 %}#3498db
                     {% elif test.days_left > 7 %}#2ecc71
-                    {% else %}#95a5a6{% endif %}; 
-                    color: white; padding: 8px; border-radius: 5px; display: inline-block;">
-                    <strong>
+                    {% else %}#95a5a6{% endif %};">
                     {% if test.days_left == 0 %}
                         🚨 ŠODIEN!
                     {% elif test.days_left == 1 %}
@@ -31,26 +40,45 @@
                     {% else %}
                         ✅ Pabeigts
                     {% endif %}
-                    </strong>
                 </div>
                 
                 {% if test.description %}
-                <p><strong>📝 Apraksts:</strong> {{ test.description }}</p>
+                <div style="margin-top: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+                    <strong>📝 Apraksts:</strong> {{ test.description }}
+                </div>
                 {% endif %}
             </div>
-            {% if is_host %}
-            <a href="/delete/{{ test.id }}" class="btn btn-danger" onclick="return confirm('Dzēst šo darbu?')">🗑️ Dzēst</a>
-            {% endif %}
+            
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <a href="/calendar/{{ test.id }}" class="btn btn-calendar">
+                    📅 Kalendārs
+                </a>
+                {% if is_host %}
+                <a href="/delete/{{ test.id }}" class="btn btn-danger" 
+                   onclick="return confirm('Vai tiešām dzēst šo darbu?')">
+                   🗑️ Dzēst
+                </a>
+                {% endif %}
+            </div>
         </div>
     </div>
     {% endfor %}
 {% else %}
-    <p>Nav pievienotu darbu</p>
+    <div class="test-card" style="text-align: center;">
+        <h3 style="color: #7f8c8d;">📝 Vēl nav pievienotu darbu</h3>
+        <p style="color: #95a5a6; margin-top: 0.5rem;">
+            {% if is_host %}
+                Sāc ar jauna darba pievienošanu!
+            {% else %}
+                Gaidām, kad organizators pievienos darbus!
+            {% endif %}
+        </p>
+    </div>
 {% endif %}
 
 {% if is_host %}
-<div style="text-align: center; margin: 2rem 0;">
-    <a href="/add" class="btn">➕ Pievienot jaunu darbu</a>
+<div class="actions">
+    <a href="/add" class="btn btn-success">➕ Pievienot jaunu darbu</a>
 </div>
 {% endif %}
 {% endblock %}

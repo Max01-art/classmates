@@ -1,43 +1,378 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="lv">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>График контрольных</title>
+    <title>Kontroldarbu Grafiks</title>
+    
+    <!-- PWA META TAGS -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Kontroldarbi">
+    
     <style>
-        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f5f5f5; }
-        .navbar { background: #2c3e50; color: white; padding: 1rem; }
-        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; }
-        .nav-links a { color: white; text-decoration: none; margin-left: 1rem; }
-        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
-        .test-card { background: white; padding: 1rem; margin: 1rem 0; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-        .btn { display: inline-block; padding: 10px 20px; background: #3498db; color: white; text-decoration: none; border-radius: 5px; margin: 5px; }
-        .btn-danger { background: #e74c3c; }
-        form { max-width: 500px; margin: 2rem auto; }
-        .form-group { margin: 1rem 0; }
-        label { display: block; margin-bottom: 5px; }
-        input, select, textarea { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            background: #3498db;
+            color: white;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 20px;
+        }
+        
+        .test-card {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-left: 5px solid #3498db;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .test-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background: #e74c3c;
+        }
+        
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+        
+        .btn-success {
+            background: #27ae60;
+        }
+        
+        .btn-success:hover {
+            background: #219a52;
+        }
+
+        .btn-calendar {
+            background: #9b59b6 !important;
+            border: none;
+        }
+        
+        .btn-calendar:hover {
+            background: #8e44ad !important;
+            transform: translateY(-2px);
+        }
+        
+        .calendar-actions {
+            text-align: center;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .pwa-banner {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            margin: 1rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #2ecc71;
+        }
+        
+        .pwa-banner p {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        
+        form {
+            max-width: 600px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        .timer {
+            padding: 10px 20px;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        .error-message {
+            background: #e74c3c;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .actions {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
     </style>
 </head>
 <body>
     <nav class="navbar">
         <div class="nav-container">
-            <h2>📚 График контрольных</h2>
+            <div class="nav-logo">📚 Kontroldarbu Grafiks</div>
             <div class="nav-links">
-                <a href="/">Главная</a>
-                <a href="/all">Все работы</a>
+                <a href="/">Galvenā</a>
+                <a href="/all">Visi darbi</a>
                 {% if is_host %}
-                    <a href="/add">Добавить</a>
-                    <a href="/logout">Выйти</a>
+                    <a href="/add">Pievienot</a>
+                    <a href="/logout">Iziet</a>
                 {% else %}
-                    <a href="/login">Вход</a>
+                    <a href="/login">Pienākums</a>
                 {% endif %}
             </div>
         </div>
     </nav>
 
     <div class="container">
+        <!-- PWA INSTALĒŠANAS BANNERIS -->
+        <div id="installContainer" style="display: none;">
+            <div class="pwa-banner">
+                <p>📱 Instalē lietotni uz sava telefina!</p>
+                <button id="installButton" class="btn btn-success">➕ Pievienot sākumekrānam</button>
+                <button id="dismissButton" class="btn btn-danger">❌ Nē, paldies</button>
+            </div>
+        </div>
+
         {% block content %}{% endblock %}
     </div>
+
+    <!-- PWA UN PUSH SCRIPTS -->
+    <script>
+        // PWA INSTALĒŠANA
+        let deferredPrompt;
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installContainer').style.display = 'block';
+        });
+
+        document.getElementById('installButton')?.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    document.getElementById('installContainer').style.display = 'none';
+                }
+                deferredPrompt = null;
+            }
+        });
+
+        document.getElementById('dismissButton')?.addEventListener('click', () => {
+            document.getElementById('installContainer').style.display = 'none';
+        });
+
+        // PUSH PAZIŅOJUMI
+        async function initializePush() {
+            if ('serviceWorker' in navigator && 'PushManager' in window) {
+                try {
+                    // Reģistrē Service Worker
+                    const registration = await navigator.serviceWorker.register('/sw.js');
+                    console.log('Service Worker reģistrēts');
+                    
+                    // Pieprasa atļauju paziņojumiem
+                    const permission = await Notification.requestPermission();
+                    if (permission === 'granted') {
+                        console.log('Push atļauts');
+                        
+                        // Iegūst VAPID atslēgu
+                        const response = await fetch('/api/push/vapid_public_key');
+                        const data = await response.json();
+                        const applicationServerKey = urlBase64ToUint8Array(data.publicKey);
+                        
+                        // Abonē push
+                        const subscription = await registration.pushManager.subscribe({
+                            userVisibleOnly: true,
+                            applicationServerKey: applicationServerKey
+                        });
+                        
+                        // Nosūta uz serveri
+                        await fetch('/api/push/subscribe', {
+                            method: 'POST',
+                            headers: {'Content-Type': 'application/json'},
+                            body: JSON.stringify(subscription)
+                        });
+                        
+                        console.log('Push abonēts');
+                    }
+                } catch (error) {
+                    console.log('Push kļūda:', error);
+                }
+            }
+        }
+
+        // Utilīta funkcija VAPID atslēgai
+        function urlBase64ToUint8Array(base64String) {
+            const padding = '='.repeat((4 - base64String.length % 4) % 4);
+            const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+            const rawData = window.atob(base64);
+            return Uint8Array.from([...rawData].map(char => char.charCodeAt(0)));
+        }
+
+        // Startē servisu
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                initializePush();
+            });
+        }
+
+        // TESTA PAZIŅOJUMI (attīstībai)
+        function testNotification() {
+            if ('serviceWorker' in navigator && 'Notification' in window) {
+                navigator.serviceWorker.ready.then(registration => {
+                    registration.showNotification('Testa paziņojums', {
+                        body: 'PWA darbojas veiksmīgi!',
+                        icon: '/static/icon-192.png',
+                        badge: '/static/icon-192.png'
+                    });
+                });
+            }
+        }
+    </script>
 </body>
 </html>

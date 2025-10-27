@@ -6,6 +6,20 @@
     <p>Organizēti pēc priekšmetiem - vienkāršāk sekot līdzi!</p>
 </div>
 
+<!-- PWA TESTĒŠANAS POGAS (attīstībai) -->
+<div style="text-align: center; margin: 1rem 0;">
+    <button onclick="testNotification()" class="btn" style="background: #f39c12;">
+        🔔 Testa paziņojums
+    </button>
+</div>
+
+<!-- KALENDĀRA LEJUPLĀDES POGAS -->
+<div class="calendar-actions">
+    <a href="/calendar/all" class="btn btn-calendar">
+        📅 Lejupielādēt VISU kalendāru
+    </a>
+</div>
+
 {% if is_host %}
 <div class="actions">
     <a href="/add_subject" class="btn btn-success">📝 Pievienot priekšmetu</a>
@@ -13,7 +27,9 @@
 </div>
 {% endif %}
 
-<!-- Priekšmetu saraksts -->
+<!-- PRIEKŠMETU SARAKSTS -->
+<h2 style="color: white; margin: 2rem 0 1rem 0;">📚 Priekšmeti</h2>
+
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
     {% for subject in subjects %}
     <div class="test-card" style="border-left: 5px solid {{ subject.color }}; cursor: pointer;" 
@@ -48,6 +64,13 @@
                         ⏰ Pēc {{ next_test.days_left }} dienām
                     {% endif %}
                 </div>
+                
+                <div style="margin-top: 0.5rem;">
+                    <a href="/calendar/{{ next_test.id }}" class="btn btn-calendar" 
+                       style="padding: 5px 10px; font-size: 0.8rem;">
+                       📅 Pievienot kalendārā
+                    </a>
+                </div>
             </div>
             {% else %}
             <p style="color: #95a5a6; text-align: center;">🎉 Nav tuvojošos darbu</p>
@@ -80,7 +103,7 @@
     {% endfor %}
 </div>
 
-<!-- Visi tuvojošies darbi -->
+<!-- VISI TUVOJOŠIES DARBI -->
 <h2 style="color: white; margin: 2rem 0 1rem 0;">⏰ Visi tuvojošies darbi</h2>
 
 {% if tests_by_subject %}
@@ -102,6 +125,12 @@
                     <p style="color: #7f8c8d; margin-bottom: 0.5rem;">
                         <strong>Datums:</strong> {{ test.date }}
                     </p>
+                </div>
+                
+                <div style="display: flex; gap: 0.5rem;">
+                    <a href="/calendar/{{ test.id }}" class="btn btn-calendar">
+                        📅 Kalendārs
+                    </a>
                 </div>
             </div>
             
